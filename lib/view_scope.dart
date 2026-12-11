@@ -27,12 +27,13 @@ class ViewScope extends InheritedModel<ViewScopeAspect> {
   /// 宿主未安装 ViewScope 时的回退作用域：由 MediaQuery 派生，
   /// **绝不抛异常**（AOT 包 assert 被剥离，旧实现 `scope!` 直接空指针
   /// 崩溃 —— 实证：宿主用 MaterialApp 而非 PrismApp 时 prism AppBar
-  /// 全部崩溃，设置页无法进入）。
+  /// 全部崩溃，设置页无法进入）。构造一个永不挂载的取值用实例。
   static ViewScope _fallbackOf(BuildContext context) {
     final Size size = MediaQuery.sizeOf(context);
     return ViewScope(
       size: size,
       isMobile: size.shortestSide < kViewScopeMobileBreakpoint,
+      child: const SizedBox.shrink(),
     );
   }
 
